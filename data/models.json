@@ -1,0 +1,52 @@
+[
+  {
+    "id": "M001",
+    "num": 1,
+    "name": "系统 1 与系统 2（Dual-Process Model）",
+    "source": "《思考，快与慢》",
+    "weight": 5,
+    "tags": ["认知偏误", "决策", "心理学"],
+    "oneliner": "大脑有两套思考系统——系统 1 快速直觉，系统 2 缓慢分析——绝大多数决策错误源于系统 1 抢答而系统 2 懒得复查。",
+    "isMeta": true
+  },
+  {
+    "id": "M031",
+    "num": 31,
+    "name": "偏差与噪声（Bias vs Noise）",
+    "source": "《噪声》",
+    "weight": 4,
+    "tags": ["判断", "偏差", "噪声"],
+    "oneliner": "人类判断的误差有两种来源——偏差是系统性偏向，噪声是随机差异——两者危害相当，但噪声长期被忽视。",
+    "isMeta": true
+  },
+  {
+    "id": "M007",
+    "num": 7,
+    "name": "锚定效应（Anchoring Effect）",
+    "source": "《思考，快与慢》",
+    "weight": 3,
+    "tags": ["偏误", "谈判", "估值"],
+    "oneliner": "人们在判断时过度依赖第一个接收到的信息（锚），即使该信息明显无关。",
+    "isMeta": false
+  },
+  {
+    "id": "M022",
+    "num": 22,
+    "name": "损失厌恶（Loss Aversion）",
+    "source": "《思考，快与慢》",
+    "weight": 4,
+    "tags": ["偏误", "风险", "行为经济学"],
+    "oneliner": "失去带来的痛苦约为同等收益带来快乐的 2 倍，导致人们在面对风险时过度保守。",
+    "isMeta": false
+  },
+  {
+    "id": "M015",
+    "num": 15,
+    "name": "叙事谬误（Narrative Fallacy）",
+    "source": "《黑天鹅》",
+    "weight": 3,
+    "tags": ["偏误", "预测", "叙述"],
+    "oneliner": "人们倾向于为随机事件编造因果故事，低估世界的不可预测性。",
+    "isMeta": false
+  }
+]

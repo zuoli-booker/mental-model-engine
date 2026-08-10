@@ -1,0 +1,38 @@
+{
+  "_readme": "复制为 config.json 后填入 api_key 即可使用。留空则走 Mock 模式。roles 格式 'provider/model'。",
+  "providers": {
+    "deepseek": {
+      "base_url": "https://api.deepseek.com/v1",
+      "api_key": "",
+      "models": ["deepseek-chat", "deepseek-reasoner"]
+    },
+    "siliconflow": {
+      "base_url": "https://api.siliconflow.cn/v1",
+      "api_key": "",
+      "models": ["Qwen/Qwen2.5-72B-Instruct"]
+    }
+  },
+  "roles": {
+    "router": "deepseek/deepseek-chat",
+    "nominator": "deepseek/deepseek-chat",
+    "expert": "deepseek/deepseek-chat",
+    "aggregator": "deepseek/deepseek-reasoner",
+    "baseline": "deepseek/deepseek-chat"
+  },
+  "expertModels": ["deepseek/deepseek-chat"],
+  "threshold": 6,
+  "maxActivated": 8,
+  "maxAppCards": 5,
+  "maxExperts": 10,
+  "providerMaxTokens": {},
+  "routerTemp": 0.1,
+  "nominatorTemp": 0.2,
+  "expertTemp": 0.85,
+  "aggregatorTemp": 0.4,
+  "baselineTemp": 0.3,
+  "routerTopP": 0.9,
+  "nominatorTopP": 0.9,
+  "expertTopP": 0.95,
+  "aggregatorTopP": 0.9,
+  "baselineTopP": 0.9
+}

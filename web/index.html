@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>思维模型协作引擎</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-layer" aria-hidden="true"></div>
+<main class="wrap">
+  <header class="head">
+    <div class="title-row">
+      <svg class="logo" viewBox="0 0 24 24"><path d="M12 3l2.2 5.2L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.8-.8z"/></svg>
+      <div>
+        <h1>思维模型协作引擎</h1>
+        <p class="sub">路由 → 激活 → 专家 → 汇编 · 知识库主动思考验证</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span id="mode-badge" class="badge">检测中</span>
+      <button id="config-toggle" class="icon-btn" title="模型配置" aria-label="模型配置">
+        <svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7z"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="card ask-card">
+    <textarea id="q" placeholder="问一个需要决策的问题，例如：我该不该辞职去创业？"></textarea>
+    <div class="ask-bar">
+      <div class="examples">
+        <button class="chip" data-q="我该不该辞职去创业？">辞职创业</button>
+        <button class="chip" data-q="如何评估一个投资机会的风险？">投资风险</button>
+        <button class="chip" data-q="团队决策总是跑偏怎么办？">团队决策</button>
+      </div>
+      <button id="ask-btn" class="send-btn">
+        <svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-7z"/></svg>
+        <span>提问</span>
+      </button>
+    </div>
+  </section>
+
+  <section id="config-panel" class="card config-panel hidden">
+    <div class="config-header">
+      <h2>模型配置</h2>
+      <p class="config-hint">配置保存在浏览器本地，每次请求带给服务端。留空则走 Mock 模式。</p>
+    </div>
+    <div id="provider-list"></div>
+    <div class="role-routing">
+      <h3>角色路由</h3>
+      <p class="config-hint">为每个阶段选择使用的模型。</p>
+      <div id="role-list"></div>
+    </div>
+    <div class="config-actions">
+      <button id="config-save" class="send-btn">保存配置</button>
+      <button id="config-reset" class="chip">恢复默认</button>
+    </div>
+  </section>
+
+  <section id="progress" class="progress hidden">
+    <div class="stage-track">
+      <div class="stage" data-s="start"><span class="dot"></span>开始</div>
+      <div class="stage" data-s="router"><span class="dot"></span>路由评估</div>
+      <div class="stage" data-s="nominator"><span class="dot"></span>提名应用卡</div>
+      <div class="stage" data-s="experts"><span class="dot"></span>专家思考</div>
+      <div class="stage" data-s="aggregator"><span class="dot"></span>汇编整合</div>
+    </div>
+    <p id="stage-tip" class="stage-tip">准备中…</p>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="block">
+      <h2><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>路由结果 · 元框架卡关联度</h2>
+      <div id="router-chips" class="chips"></div>
+    </div>
+
+    <div class="block">
+      <h2><svg class="ic" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1h7"/></svg>激活的思维模型卡</h2>
+      <div id="activated" class="activated-list"></div>
+    </div>
+
+    <div class="block">
+      <h2><svg class="ic" viewBox="0 0 24 24"><path d="M12 2l2.4 6 6.6.5-5 4.2 1.6 6.3L12 15.8 6.4 19l1.6-6.3-5-4.2 6.6-.5z"/></svg>各专家方案</h2>
+      <div id="proposals"></div>
+    </div>
+
+    <div class="block final-block">
+      <h2><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>最终汇编方案</h2>
+      <div id="final" class="final-text"></div>
+    </div>
+
+    <div class="block">
+      <details class="baseline-det">
+        <summary><svg class="ic" viewBox="0 0 24 24"><path d="M4 18l6-6 4 4 6-6"/><path d="M14 6h6v6"/></svg>单模型基线对比（同一问题直答）</summary>
+        <div id="baseline" class="baseline-text"></div>
+      </details>
+    </div>
+
+    <div id="usage" class="usage"></div>
+  </section>
+</main>
+<script src="app.js?v=13"></script>
+</body>
+</html>
