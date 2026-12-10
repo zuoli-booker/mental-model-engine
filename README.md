@@ -2,6 +2,8 @@
 
 > 基于思维模型知识库的多 LLM 协作决策引擎
 
+**简体中文** | **[English](README.en.md)**
+
 A multi-agent LLM orchestration engine that routes user questions through a knowledge base of mental models, activates relevant frameworks via LLM scoring, runs parallel expert agents (each representing a mental model), and aggregates their proposals into a synthesized answer with cross-model references.
 
 ## 核心架构
@@ -25,7 +27,7 @@ A multi-agent LLM orchestration engine that routes user questions through a know
 **四阶段流水线**：
 
 1. **Router（路由）**：LLM 对每张元框架卡评分（0-10），筛出与问题高度相关的思维模型
-2. **Nominator（提名）**：LLLM 从应用层卡片中语义提名补充模型，扩展视角覆盖
+2. **Nominator（提名）**：LLM 从应用层卡片中语义提名补充模型，扩展视角覆盖
 3. **Experts（专家并行）**：每张激活卡分配一个 LLM 专家，prompt 中注入其他激活模型的摘要（peer_cards 机制），触发跨模型协作
 4. **Aggregator（汇编）**：将所有专家提案去重、整合、标注来源，输出结构化方案
 
